@@ -63,11 +63,7 @@ data:
         },
         "Clusters": {
           "clipboard-cluster": {
-            "Destinations": {
-              "destination1": {
-                "Address": "http://orchid-clipboard-service:8080"
-              }
-            }
+            "Destinations": {}
           },
           "web-cluster": {
             "Destinations": {

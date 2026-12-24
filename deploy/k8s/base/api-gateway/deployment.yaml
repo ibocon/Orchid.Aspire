@@ -12,6 +12,8 @@ spec:
       app.kubernetes.io/name: orchid-api-gateway
   template:
     metadata:
+      annotations:
+        orchid.botanicsoft.com/config-revision: clipboard-closed
       labels:
         app.kubernetes.io/name: orchid-api-gateway
         app.kubernetes.io/part-of: orchid
