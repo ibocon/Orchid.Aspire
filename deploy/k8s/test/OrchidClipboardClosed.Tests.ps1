@@ -39,7 +39,7 @@ BeforeAll {
     }
 }
 
-Describe 'Orchid 클립보드 경로 닫힘' -ForEach @('staging', 'production') {
+Describe 'Orchid 클립보드 경로 닫힘' -ForEach @('production') {
     BeforeAll {
         $Path = Join-Path -Path $script:RepositoryRoot -ChildPath "deploy/k8s/overlays/$_"
         $script:Manifest = (kubectl kustomize $Path) -join "`n"
@@ -64,6 +64,13 @@ Describe 'Orchid 클립보드 경로 닫힘' -ForEach @('staging', 'production')
             $Proxy['Routes'][$RouteName]['ClusterId'] | Should -Be 'clipboard-cluster'
             $Proxy['Routes'][$RouteName]['Match']['Path'] | Should -Be $ExpectedPaths[$RouteName]
         }
+    }
+}
+
+Describe 'Orchid 게이트웨이 설정 revision' -ForEach @('staging', 'production') {
+    BeforeAll {
+        $Path = Join-Path -Path $script:RepositoryRoot -ChildPath "deploy/k8s/overlays/$_"
+        $script:Manifest = (kubectl kustomize $Path) -join "`n"
     }
 
     It 'Given <_> overlay, gateway pod template carries the config revision' {

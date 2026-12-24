@@ -25,6 +25,8 @@ patches:
                     value: https://stag.botanicsoft.com/keycloak/realms/garden-staging
                   - name: Authentication__Audience
                     value: orchid-clipboard
+                  - name: ReverseProxy__Clusters__clipboard-cluster__Destinations__destination1__Address
+                    value: http://orchid-clipboard-service:8080
   - patch: |-
       apiVersion: apps/v1
       kind: Deployment
