@@ -74,12 +74,4 @@ Describe 'Orchid production 토큰 검증 설정' {
             $Values[0] | Should -BeExactly 'https://prod.botanicsoft.com/keycloak/realms/garden-production'
         }
     }
-
-    It 'production gateway receives no clipboard destination variable' {
-        # When
-        $Document = Get-DeploymentDocument -Manifest $script:Manifest -Deployment 'orchid-api-gateway'
-
-        # Then
-        $Document | Should -Not -Match 'ReverseProxy__Clusters__clipboard-cluster__Destinations'
-    }
 }

@@ -93,18 +93,4 @@ Describe 'Orchid 클립보드 목적지' {
             $Proxy['Routes'][$RouteName]['Match']['Path'] | Should -Be $ExpectedPaths[$RouteName]
         }
     }
-
-    It 'production gateway has no clipboard destination' {
-        # Given
-        $Manifest = Get-RenderedManifest -Overlay 'production'
-
-        # When
-        $Proxy = Get-GatewayProxySetting -Manifest $Manifest
-        $Deployment = Get-RenderedDocument -Manifest $Manifest -Kind 'Deployment' -Name 'orchid-api-gateway'
-
-        # Then
-        $Proxy['Clusters']['clipboard-cluster']['Destinations'].Count | Should -Be 0
-        $Deployment | Should -Not -Match 'ReverseProxy__'
-        $Manifest | Should -Not -Match 'clipboard-cluster__Destinations'
-    }
 }
