@@ -40,12 +40,12 @@ Describe 'Orchid ConfigMap 설정 파일 마운트' -ForEach @('staging', 'produ
         $Mounts | Should -Be $Deployments
     }
 
-    It 'Given <_> overlay, When 렌더링, Then gateway 의 clipboard 목적지가 렌더링된 Service 이름과 포트와 같다' {
+    It 'Given <_> overlay, When 렌더링, Then gateway 의 web 목적지가 렌더링된 Service 이름과 포트와 같다' {
         # Given
         $Manifest = Get-RenderedManifest -Overlay $_
 
         # When
-        $Destination = [regex]::Match($Manifest, 'Address": "http://([a-z0-9-]+):(\d+)"')
+        $Destination = [regex]::Match($Manifest, '"web-cluster": \{\s+"Destinations": \{\s+"destination1": \{\s+"Address": "http://([a-z0-9-]+):(\d+)"')
         $ServiceName = $Destination.Groups[1].Value
         $ServicePort = $Destination.Groups[2].Value
 
