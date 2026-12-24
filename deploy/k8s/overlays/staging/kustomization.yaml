@@ -9,6 +9,37 @@ resources:
   - ingress.yaml
 components:
   - ../../components/harbor-registry
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: orchid-api-gateway
+      spec:
+        template:
+          spec:
+            containers:
+              - name: api-gateway
+                env:
+                  - name: Authentication__Authority
+                    value: https://stag.botanicsoft.com/keycloak/realms/garden-staging
+                  - name: Authentication__Audience
+                    value: orchid-clipboard
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: orchid-clipboard
+      spec:
+        template:
+          spec:
+            containers:
+              - name: clipboard
+                env:
+                  - name: Authentication__Authority
+                    value: https://stag.botanicsoft.com/keycloak/realms/garden-staging
+                  - name: Authentication__Audience
+                    value: orchid-clipboard
 images:
   - name: harbor.hanul.botanicsoft.com/orchid/api-gateway
     newTag: stag-20261112001317-862ba4b
