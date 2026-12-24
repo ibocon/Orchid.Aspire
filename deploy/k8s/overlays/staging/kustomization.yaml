@@ -42,8 +42,8 @@ patches:
                     value: orchid-clipboard
 images:
   - name: harbor.hanul.botanicsoft.com/orchid/api-gateway
-    newTag: stag-20261112001317-862ba4b
+    newTag: stag-20261224013711-89335a6
   - name: harbor.hanul.botanicsoft.com/orchid/clipboard
-    newTag: stag-20261122073304-cfab590
+    newTag: stag-20261224013727-c080a62
   - name: harbor.hanul.botanicsoft.com/orchid/web
     newTag: sha-8fbadb4
