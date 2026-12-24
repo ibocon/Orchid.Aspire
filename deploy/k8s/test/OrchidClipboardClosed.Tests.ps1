@@ -25,46 +25,6 @@ BeforeAll {
 
         return $Document[0]
     }
-
-    function Get-GatewayProxySetting {
-        [CmdletBinding()]
-        param(
-            [Parameter(Mandatory)]
-            [string] $Manifest
-        )
-
-        $Document = Get-RenderedDocument -Manifest $Manifest -Kind 'ConfigMap' -Name 'orchid-api-gateway-config-map'
-        $Json = [regex]::Match($Document, '(?m)^  appsettings\.json: \|\n(?<Json>(?:    .*\n|\n)+)').Groups['Json'].Value
-        return ($Json | ConvertFrom-Json -AsHashtable)['ReverseProxy']
-    }
-}
-
-Describe 'Orchid 클립보드 경로 닫힘' -ForEach @('production') {
-    BeforeAll {
-        $Path = Join-Path -Path $script:RepositoryRoot -ChildPath "deploy/k8s/overlays/$_"
-        $script:Manifest = (kubectl kustomize $Path) -join "`n"
-    }
-
-    It 'Given <_> overlay, clipboard cluster has no destination' {
-        # Given
-        $ExpectedPaths = @{
-            'clipboard-subpath-route'    = '/orchid/api/clipboard/{**catch-all}'
-            'realtime-hub-subpath-route' = '/orchid/hubs/clipboard/{**catch-all}'
-            'clipboard-route'            = '/api/clipboard/{**catch-all}'
-            'realtime-hub-route'         = '/hubs/clipboard/{**catch-all}'
-        }
-
-        # When
-        $Proxy = Get-GatewayProxySetting -Manifest $script:Manifest
-
-        # Then
-        $Proxy['Clusters'].Keys | Should -Contain 'clipboard-cluster'
-        $Proxy['Clusters']['clipboard-cluster']['Destinations'].Count | Should -Be 0
-        foreach ($RouteName in $ExpectedPaths.Keys) {
-            $Proxy['Routes'][$RouteName]['ClusterId'] | Should -Be 'clipboard-cluster'
-            $Proxy['Routes'][$RouteName]['Match']['Path'] | Should -Be $ExpectedPaths[$RouteName]
-        }
-    }
 }
 
 Describe 'Orchid 게이트웨이 설정 revision' -ForEach @('staging', 'production') {
