@@ -9,8 +9,39 @@ resources:
   - ingress.yaml
 components:
   - ../../components/harbor-registry
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: orchid-api-gateway
+      spec:
+        template:
+          spec:
+            containers:
+              - name: api-gateway
+                env:
+                  - name: Authentication__Authority
+                    value: https://prod.botanicsoft.com/keycloak/realms/garden-production
+                  - name: Authentication__Audience
+                    value: orchid-clipboard
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: orchid-clipboard
+      spec:
+        template:
+          spec:
+            containers:
+              - name: clipboard
+                env:
+                  - name: Authentication__Authority
+                    value: https://prod.botanicsoft.com/keycloak/realms/garden-production
+                  - name: Authentication__Audience
+                    value: orchid-clipboard
 images:
   - name: harbor.hanul.botanicsoft.com/orchid/api-gateway
-    digest: sha256:d9b3fdead6c81bfa2270ddf3b070712a39956b1830d74d4a08d590cad8f5d461
+    digest: sha256:b767ad12aaa2fee2461c856000c224afe5fcc9de0414b4fe66337c0853ba9c63
   - name: harbor.hanul.botanicsoft.com/orchid/clipboard
-    digest: sha256:c136fd32ee4b4cad8cff996a61d35d0bb7120c7cfa3d027cbaf8eeb58a6d699d
+    digest: sha256:f88eaa563ddb054f96a02cbad609ca8b71f14490293d03c9969fe8316ba9e224
